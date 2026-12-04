@@ -1,10 +1,13 @@
 package edu.ups.pap.exa;
 
+import java.util.regex.Pattern;
+
 public final class RegistroCorreo implements Registro {
-    // private final Registro siguiente;
+     private final Registro siguiente;
+     private static final Pattern REGEX=Pattern.compile("[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?@" +"(?:ups\\.edu\\.ec|est\\.ups\\\\.edu\\.ec)", Pattern.CASE_INSENSITIVE);
 
     public RegistroCorreo(Registro siguiente) {
-        // TODO
+        this.siguiente=siguiente;
     }
 
     /**
@@ -17,7 +20,18 @@ public final class RegistroCorreo implements Registro {
      */
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
-        return false;
+        if(solicitud==null|| solicitud.correo()==null){
+            return false;
+
+        }
+        String correo=solicitud.correo();
+        if(!REGEX.matcher(correo).matches()){
+            return false;
+        }
+        String dominio=correo.substring(correo.indexOf(0) + 1).toLowerCase();
+        if(!ConfiguracionRegistro.obtenerInstancia().dominiosPermitidos().contains(dominio)){
+            return false;
+        }
+         return siguiente.registrar(solicitud);
     }
 }
