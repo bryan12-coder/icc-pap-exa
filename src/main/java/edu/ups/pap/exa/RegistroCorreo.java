@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 public final class RegistroCorreo implements Registro {
      private final Registro siguiente;
-     private static final Pattern REGEX=Pattern.compile("[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?@" +"(?:ups\\.edu\\.ec|est\\.ups\\\\.edu\\.ec)", Pattern.CASE_INSENSITIVE);
+     private static final Pattern REGEX=Pattern.compile("[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?@" + "(?:ups\\.edu\\.ec|est\\.ups\\\\.edu\\.ec)", Pattern.CASE_INSENSITIVE);
 
     public RegistroCorreo(Registro siguiente) {
         this.siguiente=siguiente;
