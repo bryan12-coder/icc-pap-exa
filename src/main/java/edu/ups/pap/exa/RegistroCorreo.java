@@ -28,7 +28,7 @@ public final class RegistroCorreo implements Registro {
         if(!REGEX.matcher(correo).matches()){
             return false;
         }
-        String dominio=correo.substring(correo.indexOf(0) + 1).toLowerCase(java.util.Locale.ROOT);
+        String dominio=correo.substring(correo.indexOf('@') + 1).toLowerCase(java.util.Locale.ROOT);
         if(!ConfiguracionRegistro.obtenerInstancia().dominiosPermitidos().contains(dominio)){
             return false;
         }
